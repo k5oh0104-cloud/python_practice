@@ -44,5 +44,3 @@ dimension, shape, size = numpy_store_info(data) # 넘파이 형식 변환 및 �
 print_info(dimension,shape,size) #넘파이 정보 출력
 dimension, shape, size = numpy_store_info(data) #해당 데이터 저장
 write_data(file_numpy, entire)
-
-
