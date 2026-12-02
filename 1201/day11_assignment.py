@@ -56,7 +56,7 @@ class DataAnalasys:
             temp_max = round(np.nanmax(temp), 2)
             temp_median = round(np.nanmedian(temp), 2)
             temp_mean = round(np.nanmean(temp), 2)
-            print('열',i)
+            print('열',i,self.header[i-1])
             if True in np.isnan(temp): 
                 print(f'{i}열에 결측치가 있습니다.')
             LOWER = np.nanquantile(temp, 0.25) - 1.5 * IQR
@@ -83,3 +83,4 @@ if cooler.data.size > 0: # 파일이 있어야만 다음 코드 실행
     cooler.data_stats()
 else:
     print('분석할 데이터가 없습니다.')
+print(cooler.data)
