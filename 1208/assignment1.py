@@ -45,7 +45,6 @@ print(f'DIE로 시작하는 설비의 개수 = {len(df_die)}')
 """
 3. 설비ID 마지막 세글자를 설비번호라는 열로 생성
 """
-d = {}
 for i in df.index:
     df.loc[i, '설비번호'] = df.loc[i, '설비ID'][-3:]
 print(df)
