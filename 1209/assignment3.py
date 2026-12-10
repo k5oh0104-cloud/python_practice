@@ -4,7 +4,7 @@
 """
 import pandas as pd
 
-df_qc = pd.read_csv('project/data/14_hydraulic_qc.csv',
+df_qc = pd.read_csv('project/data/14_hydraulic.csv',
                      encoding='UTF-8')
 
 corr_temp_eff = df_qc[['온도', '냉각효율']].corr().round(2)
