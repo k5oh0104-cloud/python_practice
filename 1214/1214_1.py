@@ -3,17 +3,12 @@ import numpy as np
 
 df=pd.read_csv('project/data/16_diecasting.csv', encoding='utf-8')
 
-# print(df.shape)
-# print(df.info())
-# cols=['실린더압력','사이클타임','비스킷두께']
-# q=df[cols].quantile([0.25, 0.5, 0.75])
-# iqr=q.loc[0.75]- q.loc[0.25]
-# print(iqr.T)
-# quantiles = q.T.copy()
-# print(quantiles)
-# quantiles.columns = ['Q1', '중앙값', 'Q3']
-# print(quantiles)
-# quantiles.to_csv('주조사분위수', encoding = 'UTF-8')
+cols=['실린더압력','사이클타임','비스킷두께']
+q=df[cols].quantile([0.25, 0.5, 0.75])
+iqr=q.loc[0.75]- q.loc[0.25]
+quantiles = q.T.copy()
+quantiles.columns = ['Q1', '중앙값', 'Q3']
+quantiles.to_csv('주조사분위수', encoding = 'UTF-8')
 """
 결측치 처리   
 - 배럴온도, 스크루속도의 결측치를 같은 년도와 설비ID 그룹의 평균으로 대치하세요.  
