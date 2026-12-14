@@ -49,8 +49,10 @@ df = df_orig.copy()
 압력은 설비별 시간순 직전 유효값으로 대치합니다.
 남은 결측치는 해당 컬럼의 전체 중앙값으로 대치합니다.
 """
-df['배럴온도'] = df.groupby(by = '설비ID')['배럴온도'].transform('median')
-df['스크루속도'] = df.groupby(by = '설비ID')['스크루속도'].transform('mean')
+df_median = df.groupby(by = '설비ID')['배럴온도'].transform('median')
+df_mean = df.groupby(by = '설비ID')['스크루속도'].transform('mean')
+df['배럴온도'] = df['배럴온도'].fillna(df_median)
+df['스크루속도'] = df['스크루속도'].fillna(df_mean)
 df['압력'] = df.groupby(by = [['측정일시', '설비ID']])['압력'].ffill()
 # df_eqp_gb2 = df.groupby(
 print(df)
